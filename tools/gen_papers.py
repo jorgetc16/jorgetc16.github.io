@@ -16,10 +16,25 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "papers"
 # slug, title, authors, journal, arxiv, doi (may be ""), inspire id (may be ""), blurb
 PAPERS = [
     (
+        'paper-2611-36488',
+        'Cosmic Ray–Dark Matter Interactions shining as PeV photons',
+        'P. de la Torre Luque and J. Terol Calvo',
+        'Preprint (2026)',
+        '2611.36488',
+        '',
+        '',
+        'The gamma-ray side of the same collisions. When a cosmic ray breaks apart on a sub-GeV dark matter particle it '
+        'produces neutral pions, whose decays give TeV–PeV gamma rays concentrated towards the inner Galaxy. We compute '
+        'that emission for scalar, pseudoscalar, vector and axial-vector mediators and compare it with the diffuse '
+        'Galactic emission measured by LHAASO, H.E.S.S. and HAWC. The LHAASO inner-Galaxy data give the strongest '
+        'limits, improving on the ANTARES neutrino bounds by one to more than two orders of magnitude and reaching '
+        'dark matter masses down to a keV, where direct detection has no sensitivity.',
+    ),
+    (
         'paper-2607-05335',
         'Galactic Center Neutrinos from Cosmic Ray–Dark Matter Interactions',
         'J. Terol Calvo, P. de la Torre Luque, M. Mukhopadhyay, C. Cappiello and G. Herrera',
-        'Submitted to Physical Review D, under review (2026)',
+        'Under review as a Letter in Physical Review D (2026)',
         '2607.05335',
         '',
         '',
@@ -159,7 +174,12 @@ PAPERS = [
 
 # slug -> (image filename in assets/img/figures/, caption)
 FIGURES = {
-    "paper-2607-05335": ("paper-2607-05335.png",
+    "paper-2611-36488": ("paper-2611-36488.png",
+        "Upper limits on the elastic dark matter–proton cross section for a 5 GeV vector mediator. The blue "
+        "band is the LHAASO inner-Galaxy limit, without (upper edge) and with (lower edge) the conventional "
+        "cosmic-ray background, compared with the ANTARES neutrino limit, monojet searches, invisible meson "
+        "decays, direct detection and BBN."),
+    "paper-2607-05335":("paper-2607-05335.png",
         "Exclusion on the elastic dark matter\u2013proton cross section against dark matter mass, for mediator "
         "masses of 100 MeV (orange) and 5 GeV (red). Solid curves are the limits recast from ANTARES; dotted and "
         "dashed show the reach of IceCube, IceCube-Gen2 and KM3NeT. Shaded regions are existing constraints."),
@@ -229,7 +249,7 @@ TEMPLATE = """<!doctype html>
     <img class="rail-photo" src="../assets/img/profile-img.jpg" alt="">
     <span class="rail-name">Jorge Terol&nbsp;Calvo</span>
   </a>
-  <p class="rail-role">Theoretical astroparticle physics<br>INFN Torino</p>
+  <p class="rail-role">Theoretical astroparticle physics<br>Universitat d'Alacant</p>
   <nav class="rail-nav">
     <a href="../index.html#research">Research</a>
     <a href="../publications.html" aria-current="page">Papers</a>
@@ -262,7 +282,7 @@ TEMPLATE = """<!doctype html>
 </div>
 
 <footer class="site-footer">
-  <div class="wrap">Last updated September 2026.</div>
+  <div class="wrap">Last updated October 2026.</div>
 </footer>
 
 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
