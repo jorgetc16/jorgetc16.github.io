@@ -36,3 +36,6 @@ Append-only, newest last. Moved from CLAUDE.md on 2026-10-27 (verbatim).
   CV: seminars UNDARK IAC Apr 2026, UW–Madison 30 Nov 2026, Harvard LPPC (upcoming 9 Dec, title unknown); dates fixed ICCUB Oct 2023,
   MPIK/KIT May 2022; outreach Nobel talk Nov 2026 + 2020 IES Vermellar split. assets/CV_JorgeTerolCalvo.pdf ← Calls/cv_general.pdf.
   igfae-style EN+CA: hero slide 1 → new paper, cards, i18n_ca strings; rebuilt clean. Not committed. Blurbs from draft abstract (check vs arXiv v1).
+- 2026-11-30 — Branch `igfae-default`: igfae design promoted to site root (EN `/`, CA `/ca/`); old design moved to `classic/`
+  (content source, noindex); build → `tools/build_site.py` (+ `tools/i18n_ca.py`), CSS/JS → `assets/css/main.css`, `assets/js/site.js`;
+  gen_papers writes `classic/papers/`. Old URLs (/, /cv.html, /publications.html, /papers/*) keep working. 45 pages, 1069 links, 0 broken.

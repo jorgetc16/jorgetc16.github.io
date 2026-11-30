@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Regenerate the per-paper pages under papers/ from a single source of truth.
+"""Paper data (PAPERS, FIGURES) for the whole site, plus the classic-design paper pages.
 
-Usage:  python3 tools/gen_papers.py
+Usage:  /usr/bin/python3 tools/build_site.py   (runs this file's main() and then builds the main site)
+        /usr/bin/python3 tools/gen_papers.py   (classic pages only)
 
-Add a new paper by appending a tuple to PAPERS, then re-run. The slug becomes
-the filename (papers/<slug>.html), so link to it as papers/<slug>.html.
+Add a new paper by adding a tuple to PAPERS (and its figure to FIGURES), then rebuild.
+The slug becomes the filename: classic/papers/<slug>.html here, papers/<slug>.html on the main site.
 """
 
 import html
 import pathlib
 import re
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "papers"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "classic" / "papers"   # classic design lives in classic/
 
 # slug, title, authors, journal, arxiv, doi (may be ""), inspire id (may be ""), blurb
 PAPERS = [
@@ -223,10 +224,11 @@ TEMPLATE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{plain_title} — Jorge Terol Calvo</title>
-<link rel="icon" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -246,7 +248,7 @@ TEMPLATE = """<!doctype html>
 <div class="shell">
 <aside class="rail">
   <a class="rail-id" href="../index.html">
-    <img class="rail-photo" src="../assets/img/profile-img.jpg" alt="">
+    <img class="rail-photo" src="../../assets/img/profile-img.jpg" alt="">
     <span class="rail-name">Jorge Terol&nbsp;Calvo</span>
   </a>
   <p class="rail-role">Theoretical astroparticle physics<br>Universitat d'Alacant</p>
@@ -286,7 +288,7 @@ TEMPLATE = """<!doctype html>
 </footer>
 
 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
-<script src="../assets/js/script.js"></script>
+<script src="../../assets/js/script.js"></script>
 </body>
 </html>
 """
@@ -300,7 +302,7 @@ def figure_block(slug: str) -> str:
     fn, caption = entry
     return (
         '    <figure class="figure-block">\n'
-        f'      <img src="../assets/img/figures/{fn}" alt="{plain(caption)}">\n'
+        f'      <img src="../../assets/img/figures/{fn}" alt="{plain(caption)}">\n'
         f'      <figcaption>{caption}</figcaption>\n'
         '    </figure>\n\n'
     )
